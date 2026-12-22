@@ -1,0 +1,35 @@
+{
+  "meta": {
+    "title": "Anonymized Multi-Site Infocom Telecom Topology (Starter)",
+    "note": "Placeholder names, roles, and illustrative routing costs only — no live ONGC data.",
+    "default_source": "CORE-1",
+    "default_target": "LSP-1"
+  },
+  "nodes": [
+    {"id": "CORE-1",  "label": "CORE-1\n(Primary VoIP)", "role": "core_primary", "tier": 1, "x": 160, "y": 40},
+    {"id": "CORE-2",  "label": "CORE-2\n(Standby VoIP)", "role": "core_standby", "tier": 1, "x": 380, "y": 40},
+    {"id": "HUB-RTR", "label": "HUB-RTR\n(Main Router)", "role": "hub_router",   "tier": 1, "x": 270, "y": 140},
+    {"id": "OFC-MUX", "label": "OFC-MUX\n(Fiber Mux)",   "role": "mux",          "tier": 2, "x": 110, "y": 240},
+    {"id": "ESS-HUB", "label": "ESS-HUB\n(Backup ESS)",  "role": "ess",          "tier": 2, "x": 270, "y": 320},
+    {"id": "LSP-1",   "label": "LSP-1\n(Field Site 1)",  "role": "lsp",          "tier": 2, "x": 110, "y": 360},
+    {"id": "LSP-2",   "label": "LSP-2\n(Field Site 2)",  "role": "lsp",          "tier": 2, "x": 430, "y": 250},
+    {"id": "RELAY-1", "label": "RELAY-1\n(Radio Tower)", "role": "relay",        "tier": 3, "x": 110, "y": 470},
+    {"id": "WELL-1",  "label": "WELL-1\n(Well Pad)",     "role": "endpoint",     "tier": 4, "x": 30,  "y": 560},
+    {"id": "RIG-2",   "label": "RIG-2\n(Drilling Rig)",  "role": "endpoint",     "tier": 4, "x": 200, "y": 560}
+  ],
+  "edges": [
+    {"u": "CORE-1",  "v": "CORE-2",  "type": "LAN",  "cost": 1,  "capacity": "High",   "shared_fate_group": "HUB-FLOOR"},
+    {"u": "CORE-1",  "v": "HUB-RTR", "type": "OFC",  "cost": 1,  "capacity": "High",   "shared_fate_group": "HUB-RACK-A"},
+    {"u": "CORE-2",  "v": "HUB-RTR", "type": "OFC",  "cost": 1,  "capacity": "High",   "shared_fate_group": "HUB-RACK-B"},
+    {"u": "HUB-RTR", "v": "OFC-MUX", "type": "OFC",  "cost": 2,  "capacity": "High",   "shared_fate_group": "TRENCH-WEST"},
+    {"u": "HUB-RTR", "v": "ESS-HUB", "type": "OFC",  "cost": 2,  "capacity": "High",   "shared_fate_group": "TRENCH-SOUTH"},
+    {"u": "HUB-RTR", "v": "LSP-2",   "type": "OFC",  "cost": 3,  "capacity": "High",   "shared_fate_group": "TRENCH-EAST"},
+    {"u": "ESS-HUB", "v": "OFC-MUX", "type": "R",    "cost": 5,  "capacity": "Medium", "shared_fate_group": "MW-PATH-1"},
+    {"u": "OFC-MUX", "v": "LSP-1",   "type": "OFC",  "cost": 3,  "capacity": "High",   "shared_fate_group": "TRENCH-WEST-2"},
+    {"u": "ESS-HUB", "v": "LSP-1",   "type": "R",    "cost": 6,  "capacity": "Medium", "shared_fate_group": "MW-PATH-2"},
+    {"u": "ESS-HUB", "v": "LSP-2",   "type": "VSAT", "cost": 15, "capacity": "Low",    "shared_fate_group": "SAT-BEAM-1"},
+    {"u": "LSP-1",   "v": "RELAY-1", "type": "R",    "cost": 7,  "capacity": "Medium", "shared_fate_group": "MW-PATH-3"},
+    {"u": "RELAY-1", "v": "WELL-1",  "type": "TDMA", "cost": 9,  "capacity": "Low",    "shared_fate_group": "RF-SECTOR-1"},
+    {"u": "RELAY-1", "v": "RIG-2",   "type": "VSAT", "cost": 20, "capacity": "Low",    "shared_fate_group": "SAT-BEAM-2"}
+  ]
+}
